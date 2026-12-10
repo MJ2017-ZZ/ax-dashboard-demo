@@ -333,7 +333,7 @@ function renderGroups() {
   swapKeepFocus(list, shown.map(groupRow));
 }
 function groupRow(g) {
-  const href = `C:/Program Files/Git/ax-dashboard-demo/g/${encodeURIComponent(g.code)}`;
+  const href = `/ax-dashboard-demo/g/${encodeURIComponent(g.code)}`;
   if (!g.minors) {
     return h('li', null, h('a', { class: 'g-row is-empty', href, dataset: { focusKey: `g-${g.code}` } },
       chip(null), h('span', { class: 'g-name' }, g.name), h('span', { class: 'g-pct' }, '업무 미정의'),

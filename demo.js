@@ -2,7 +2,7 @@
 // shortcut: 가짜 수신은 지도·첫 화면·월별 숫자만 올린다(보고서·지난 기록은 굳힌 값 그대로). 새로 고치면 처음 값으로 돌아간다.
 (() => {
   const real = window.fetch.bind(window);
-  const snapP = real('C:/Program Files/Git/ax-dashboard-demo/snap.json').then((r) => r.json());
+  const snapP = real('/ax-dashboard-demo/snap.json').then((r) => r.json());
   const TICK_MS = 10000;
   let lastTick = Date.now();
   const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });

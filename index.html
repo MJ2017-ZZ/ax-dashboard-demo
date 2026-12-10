@@ -9,9 +9,9 @@
   // 저장된 테마를 CSS보다 먼저 붙여 기본 테마가 잠깐 보이는 깜빡임을 없앤다(board.html과 같은 저장 값)
   try { var t = localStorage.getItem('ax-theme'); if (/^(cleanroom|yellow|night|hmi|blueprint|plasma)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
-<link rel="preload" href="C:/Program Files/Git/ax-dashboard-demo/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="C:/Program Files/Git/ax-dashboard-demo/common.css">
-<link rel="stylesheet" href="C:/Program Files/Git/ax-dashboard-demo/landing.css">
+<link rel="preload" href="/ax-dashboard-demo/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ax-dashboard-demo/common.css">
+<link rel="stylesheet" href="/ax-dashboard-demo/landing.css">
 </head>
 <body class="landing">
 <header class="bar">
@@ -73,8 +73,8 @@
   <p class="foot-note" id="foot-note"></p>
 </footer>
 
-<script src="C:/Program Files/Git/ax-dashboard-demo/demo.js"></script>
-<script src="C:/Program Files/Git/ax-dashboard-demo/common.js"></script>
-<script src="C:/Program Files/Git/ax-dashboard-demo/landing.js"></script>
+<script src="/ax-dashboard-demo/demo.js"></script>
+<script src="/ax-dashboard-demo/common.js"></script>
+<script src="/ax-dashboard-demo/landing.js"></script>
 </body>
 </html>

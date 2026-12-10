@@ -6,7 +6,7 @@
   font-weight: 45 920;
   font-style: normal;
   font-display: swap;
-  src: url("C:/Program Files/Git/ax-dashboard-demo/fonts/PretendardVariable.woff2") format("woff2-variations");
+  src: url("/ax-dashboard-demo/fonts/PretendardVariable.woff2") format("woff2-variations");
 }
 :root {
   --sans: "Pretendard Variable", "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;

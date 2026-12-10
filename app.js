@@ -6,7 +6,7 @@ const TREE_REFRESH_MS = 60000;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const wideMQ = matchMedia('(min-width: 2560px)'); // 이 폭부터 보고서가 지도와 레일 사이 빈자리에 붙어 있다(style.css와 같은 값)
 // 주소 /g/<분임조 코드>의 코드. 모든 조회에 group=<코드>를 붙인다
-const GROUP = (() => { try { return decodeURIComponent((/^\/g\/([^/]+)\/?$/.exec(location.pathname.slice(38)) || [])[1] || ''); } catch { return ''; } })();
+const GROUP = (() => { try { return decodeURIComponent((/^\/g\/([^/]+)\/?$/.exec(location.pathname.slice(18)) || [])[1] || ''); } catch { return ''; } })();
 const GQ = `group=${encodeURIComponent(GROUP)}`;
 const COLLAPSED_KEY = `ax-collapsed:${GROUP}`; // 접힘 상태는 분임조마다 따로
 function readCollapsed() {
@@ -123,7 +123,7 @@ function showMissing() {
   document.body.replaceChildren(h('main', { class: 'missing' },
     h('h1', null, '없는 분임조 코드'),
     h('p', null, GROUP ? `"${GROUP}"는 없는 코드입니다. 전체 분임조에서 고르세요.` : '주소에 분임조 코드가 없습니다. 전체 분임조에서 고르세요.'),
-    h('a', { class: 'missing-home', href: 'C:/Program Files/Git/ax-dashboard-demo/' }, '전체 분임조 보기')));
+    h('a', { class: 'missing-home', href: '/ax-dashboard-demo/' }, '전체 분임조 보기')));
 }
 
 /* ---------- 상단 요약: 머리 숫자는 공수 기준 자동화 비율 ---------- */
@@ -1274,7 +1274,7 @@ async function downloadReport(p) {
   p.dlErr = ''; p.dlDone = false;
   let text;
   try {
-    const r = await fetch('C:/Program Files/Git/ax-dashboard-demo/ax_report.py', { cache: 'no-store' });
+    const r = await fetch('/ax-dashboard-demo/ax_report.py', { cache: 'no-store' });
     if (!r.ok) throw new Error(String(r.status));
     text = await r.text();
   } catch {
