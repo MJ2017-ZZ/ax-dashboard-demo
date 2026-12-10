@@ -1,0 +1,246 @@
+/* AX 공통: 랜딩(index.html)과 분임조 대시보드(board.html)가 같이 쓰는 글꼴, 화면 색(테마), 기본 규칙, 화면 색 고르기.
+   상태색은 설비 신호등 타워(적·황·녹)를 따른다. 색은 아래 테마 묶음에서만 정한다. 화면은 var(--...)만 쓴다. */
+/* 글꼴 파일을 같이 둔다(사내망에서 외부 주소를 못 부른다). 라이선스: fonts/Pretendard-LICENSE.txt (SIL OFL 1.1) */
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("C:/Program Files/Git/ax-dashboard-demo/fonts/PretendardVariable.woff2") format("woff2-variations");
+}
+:root {
+  --sans: "Pretendard Variable", "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --mono: "D2Coding", "Consolas", "Cascadia Mono", "Menlo", monospace;
+}
+
+/* ---------- 테마 ---------- */
+/* 테마마다 따로 정하는 것: 바닥·판·글자(기본), 랜딩 첫 화면(--hero-*), 웨이퍼(--wafer-*, --die-*, --mark-*, --shot),
+   업무 지도의 설비 몸체(--equip*). --mark-live/--mark-idle은 웨이퍼 칩 위에 찍는 숫자 점의 색(불 켜진 칩/꺼진 칩 위). */
+/* 클린룸(기본): 천장 FFU 패널 같은 회녹색 바닥, 흑연색 명판, 은색 웨이퍼 */
+:root, [data-theme="cleanroom"] {
+  color-scheme: light;
+  --radius: 2px;
+  --bw: 1px;
+  --floor: #e3e7e5; --map-bg: #e3e7e5; --map-line: #c3cac8;
+  --panel: #fbfcfb; --panel-2: #eef1f0; --hover: #e8edeb;
+  --ink: #13171a; --ink-2: #3d454a; --ink-3: #535c62;
+  --rule: #c2c9cc; --input-line: #848e93; --link: #1d55b8; --focus: #1d5fd6;
+  --wire: #8a959b; --wire-trunk: #4f5a60; --wire-none: #8f999e; --wire-dev: #c08f1a;
+  --live: #0f6a37; --live-lamp: #17b25a; --live-glow: rgba(23,178,90,.8);
+  --dev: #7a5500;  --dev-lamp: #f2b300;  --dev-glow: rgba(242,179,0,.7);
+  --fail: #b83226; --danger-bg: #b42d22;
+  --lamp-off: #cdd3d6; --lamp-pole: #9aa3a8;
+  --none-line: #737d83; --none-bg: rgba(255,255,255,.4); --none-bg-hover: rgba(255,255,255,.85);
+  --plate: #1e2326; --plate-hover: #2c3337; --plate-ink: #f3f5f4; --plate-sub: #b2bbbf; --plate-stack-1: #3a4246; --plate-stack-2: #596267;
+  --primary: #1e2326; --on-primary: #ffffff;
+  --code-bg: #1e2326; --code-ink: #e8ecea; --code-btn: #384045;
+  --warn-bg: #fbece9; --warn-line: #e6aca3;
+  --hero-bg: #eef0ef; --hero-ink: #13171a; --hero-sub: #454e53;
+  --wafer-disc: #d3d8da; --wafer-edge: #8f999e; --die-idle: #b9c1c4; --die-edge: #c7cdd0; --die-gap: #fbfcfb; --die-blank: #dde2e4; --die-none: #fbfcfb;
+  --mark-live: #062414; --mark-idle: #13171a; --shot: #ffe14d;
+  --equip: #d6dcda; --equip-line: #9aa4a8;
+  --grid: #d6dcdb; --shadow: rgba(19,23,26,.16);
+  --s1: #1e2326; --s2: #2f7d8c; --s3: #8cc5cf; --s4: #b0791a; --s5: #e2c37a; --s6: #56688f; --s7: #a9b6d6; --s8: #7f4f3a;
+}
+/* 옐로룸: 노란 조명 아래. 개발중은 바탕과 겹치지 않게 주황 램프 */
+[data-theme="yellow"] {
+  color-scheme: light;
+  --radius: 2px;
+  --bw: 1px;
+  --floor: #ead27a; --map-bg: #ead27a; --map-line: #d4bb62;
+  --panel: #fbf3d2; --panel-2: #f2e5b0; --hover: #efe0a2;
+  --hero-bg: #e6c95c; --hero-ink: #221903; --hero-sub: #46360a;
+  --die-idle: #c4ab56; --die-edge: #d2bb6a; --mark-live: #03170a; --mark-idle: #221903; --shot: #ffffff;
+  --equip: #f0de98; --equip-line: #a88f42;
+  --ink: #2a1f05; --ink-2: #4a3a10; --ink-3: #5e4c1c;
+  --rule: #cfb867; --input-line: #9a8338; --link: #1d44b8; --focus: #1d4ed8;
+  --wire: #a38a40; --wire-trunk: #6a5720; --wire-none: #9c8645; --wire-dev: #d9700b;
+  --live: #11623a; --live-lamp: #1f9e55; --live-glow: rgba(31,158,85,.85);
+  --dev: #8f3f00;  --dev-lamp: #ef7d00;  --dev-glow: rgba(239,125,0,.75);
+  --fail: #a9231a; --danger-bg: #a9231a;
+  --lamp-off: #ddcb86; --lamp-pole: #b29b52;
+  --none-line: #806a2e; --none-bg: rgba(251,243,210,.35); --none-bg-hover: rgba(251,243,210,.85);
+  --plate: #3a2c08; --plate-hover: #2a1f05; --plate-ink: #fbf3d2; --plate-sub: #dccb8e; --plate-stack-1: #574416; --plate-stack-2: #7a6228;
+  --primary: #3a2c08; --on-primary: #fbf3d2;
+  --code-bg: #2a1f05; --code-ink: #f6e8b0; --code-btn: #4d3d12;
+  --warn-bg: #f9dcc6; --warn-line: #d98f63;
+  --wafer-disc: #dcc574; --wafer-edge: #8f7a33; --die-gap: #fbf3d2; --die-blank: #e8d692; --die-none: #fbf3d2;
+  --grid: #e9d792; --shadow: rgba(58,44,8,.22);
+  --s1: #3a2c08; --s2: #8a5a00; --s3: #c9a03a; --s4: #5b6b2a; --s5: #a5b46c; --s6: #7a3e1d; --s7: #c98a5c; --s8: #4d4d73;
+}
+/* 야간 관제실: 불 끈 상황실 모니터. 신호등 램프가 가장 밝다 */
+[data-theme="night"] {
+  color-scheme: dark;
+  --radius: 2px;
+  --bw: 1px;
+  --floor: #0c121b; --map-bg: #0c121b; --map-line: #233246;
+  --hero-bg: #070b10; --hero-ink: #eaf1f8; --hero-sub: #a3b3c6;
+  --die-idle: #26323f; --die-edge: #1c2632; --mark-live: #04200f; --mark-idle: #e3ebf4; --shot: #fff1a8;
+  --equip: #1a2534; --equip-line: #3d5170;
+  --panel: #151f2d; --panel-2: #1c2838; --hover: #223146;
+  --ink: #e6edf6; --ink-2: #b9c5d4; --ink-3: #97a5b9;
+  --rule: #2f3f55; --input-line: #53678a; --link: #8cc4ff; --focus: #7cc0ff;
+  --wire: #61769a; --wire-trunk: #8193ad; --wire-none: #62769a; --wire-dev: #b8902c;
+  --live: #4fd88a; --live-lamp: #3ee07f; --live-glow: rgba(62,224,127,.95);
+  --dev: #f5c75a;  --dev-lamp: #ffc21a;  --dev-glow: rgba(255,194,26,.85);
+  --fail: #ff8a7c; --danger-bg: #c23526;
+  --lamp-off: #2c394b; --lamp-pole: #3e4f66;
+  --none-line: #6a7fa0; --none-bg: rgba(21,31,45,.35); --none-bg-hover: rgba(34,49,70,.9);
+  --plate: #263a57; --plate-hover: #2f4669; --plate-ink: #f2f6fb; --plate-sub: #adbdd5; --plate-stack-1: #1d2c42; --plate-stack-2: #172334;
+  --primary: #2f6fd6; --on-primary: #ffffff;
+  --code-bg: #0a1018; --code-ink: #d6e2f0; --code-btn: #263a57;
+  --warn-bg: #3a1a17; --warn-line: #84382d;
+  --wafer-disc: #1a2534; --wafer-edge: #44567a; --die-gap: #0c121b; --die-blank: #222f42; --die-none: #151f2d;
+  --grid: #223042; --shadow: rgba(0,0,0,.55);
+  --s1: #8fb8ff; --s2: #4f86e8; --s3: #b49cff; --s4: #4fc2b8; --s5: #d3dbe8; --s6: #7e93b4; --s7: #e0a8ff; --s8: #2f9fd0;
+}
+/* 설비 HMI: 장비 터치패널. 회색 판, 청록 제목줄, 굵은 테두리, 둥근 모서리 없음 */
+[data-theme="hmi"] {
+  color-scheme: light;
+  --radius: 0px;
+  --bw: 2px;
+  --floor: #b7bcc2; --map-bg: #b7bcc2; --map-line: #959da5;
+  --hero-bg: #0f4c5c; --hero-ink: #ffffff; --hero-sub: #bfe0e7;
+  --die-idle: #2b6878; --die-edge: #1d5766; --mark-live: #032012; --mark-idle: #eaf7fa; --shot: #fff3b0;
+  --equip: #d0d5da; --equip-line: #5f6872;
+  --panel: #e6e9ec; --panel-2: #d5d9dd; --hover: #dadee2;
+  --ink: #0f151c; --ink-2: #283039; --ink-3: #3b4550;
+  --rule: #8a929a; --input-line: #5f6872; --link: #0b3fb0; --focus: #0040d0;
+  --wire: #66707a; --wire-trunk: #333c46; --wire-none: #79828c; --wire-dev: #a77c00;
+  --live: #0a5229; --live-lamp: #16b35a; --live-glow: rgba(22,179,90,.85);
+  --dev: #5a3d00;  --dev-lamp: #f0b000;  --dev-glow: rgba(240,176,0,.8);
+  --fail: #861a12; --danger-bg: #9c1f17;
+  --lamp-off: #a3aab1; --lamp-pole: #6f7882;
+  --none-line: #59626c; --none-bg: rgba(230,233,236,.3); --none-bg-hover: rgba(230,233,236,.9);
+  --plate: #0f4c5c; --plate-hover: #0a3a47; --plate-ink: #ffffff; --plate-sub: #b4d8e0; --plate-stack-1: #1f6070; --plate-stack-2: #397888;
+  --primary: #0f4c5c; --on-primary: #ffffff;
+  --code-bg: #0e1a20; --code-ink: #cfe7ee; --code-btn: #1f6070;
+  --warn-bg: #f2d6d1; --warn-line: #b9776d;
+  --wafer-disc: #0c4150; --wafer-edge: #7fb3c0; --die-gap: #e6e9ec; --die-blank: #c1c6cb; --die-none: #e6e9ec;
+  --grid: #c3c8cd; --shadow: rgba(0,0,0,.28);
+  --s1: #0f4c5c; --s2: #2f8a9c; --s3: #86c3cf; --s4: #3a3f8f; --s5: #8a8fd6; --s6: #4a5058; --s7: #a7adb4; --s8: #7a4a8a;
+}
+/* 레이아웃 도면: 청사진 바탕에 흰 선. 명판만 흰색으로 뒤집는다 */
+[data-theme="blueprint"] {
+  color-scheme: dark;
+  --radius: 2px;
+  --bw: 1px;
+  --floor: #143a64; --map-bg: #143a64; --map-line: #3f6fa5;
+  --hero-bg: #143a64; --hero-ink: #f4f8ff; --hero-sub: #c9dbf0;
+  --die-idle: #2a5f96; --die-edge: #1f4d7e; --mark-live: #072a16; --mark-idle: #f4f8ff; --shot: #ffffff;
+  --equip: #1d4c80; --equip-line: #9cbbe0;
+  --panel: #1b4a7d; --panel-2: #22578f; --hover: #275f99;
+  --ink: #f4f8ff; --ink-2: #d4e2f4; --ink-3: #c2d4eb;
+  --rule: #4e7db4; --input-line: #86a9d3; --link: #ffffff; --focus: #ff9be0;
+  --wire: #9cbbe0; --wire-trunk: #dce9f8; --wire-none: #8eaed6; --wire-dev: #f2c94c;
+  --live: #7cf2ae; --live-lamp: #5ef09a; --live-glow: rgba(94,240,154,.95);
+  --dev: #ffd873;  --dev-lamp: #ffcf3f;  --dev-glow: rgba(255,207,63,.85);
+  --fail: #ffbcb2; --danger-bg: #b8302a;
+  --lamp-off: #2f6299; --lamp-pole: #5d8bc0;
+  --none-line: #a9c6ea; --none-bg: rgba(20,58,100,.3); --none-bg-hover: rgba(39,95,153,.85);
+  --plate: #f4f8ff; --plate-hover: #dde8f7; --plate-ink: #123a66; --plate-sub: #3a6190; --plate-stack-1: #c4d6ee; --plate-stack-2: #94b5dc;
+  --primary: #f4f8ff; --on-primary: #123a66;
+  --code-bg: #0e2b4c; --code-ink: #e2ecf9; --code-btn: #275f99;
+  --warn-bg: #4a2232; --warn-line: #b0606b;
+  --wafer-disc: #1b4a7d; --wafer-edge: #9cbbe0; --die-gap: #143a64; --die-blank: #22578f; --die-none: #1b4a7d;
+  --grid: #2b5f95; --shadow: rgba(0,0,0,.4);
+  --s1: #f4f8ff; --s2: #9cc6ff; --s3: #5a95e0; --s4: #c7b3ff; --s5: #7fe0e0; --s6: #ffd1a3; --s7: #b0bfd6; --s8: #ff9be0;
+}
+/* 플라즈마 챔버: 무채색 챔버 금속 바탕, 뷰포트로 보이는 방전 빛(보라·자홍)은 웨이퍼·강조·버튼에만.
+   신호등 램프(녹·황·적)는 다른 화면 색과 같은 규칙. --die-lit는 랜딩 웨이퍼의 불 켜진 칩 */
+[data-theme="plasma"] {
+  color-scheme: dark;
+  --radius: 2px;
+  --bw: 1px;
+  --floor: #121417; --map-bg: #121417; --map-line: #2c3036;
+  --hero-bg: #0b0c0e; --hero-ink: #f1f2f4; --hero-sub: #aeb3bb;
+  --die-idle: #2a2d33; --die-edge: #222429; --die-lit: #c46bff; --mark-live: #1a0526; --mark-idle: #e6e8eb; --shot: #ffc8f4;
+  --equip: #1f2227; --equip-line: #50565f;
+  --panel: #1b1e22; --panel-2: #23272c; --hover: #2a2e34;
+  --ink: #eceef1; --ink-2: #c3c7cd; --ink-3: #a4a9b1;
+  --rule: #33383f; --input-line: #5c636c; --link: #dcaaff; --focus: #ff7ce6;
+  --wire: #6e747d; --wire-trunk: #8a9099; --wire-none: #6e747d; --wire-dev: #b8902c;
+  --live: #4fd88a; --live-lamp: #3ee07f; --live-glow: rgba(62,224,127,.95);
+  --dev: #f5c75a;  --dev-lamp: #ffc21a;  --dev-glow: rgba(255,194,26,.85);
+  --fail: #ff8a7c; --danger-bg: #c23526;
+  --lamp-off: #2e3238; --lamp-pole: #474d55;
+  --none-line: #7a818b; --none-bg: rgba(27,30,34,.35); --none-bg-hover: rgba(42,46,52,.9);
+  --plate: #383d44; --plate-hover: #42474f; --plate-ink: #f2f3f5; --plate-sub: #b9bec6; --plate-stack-1: #24272c; --plate-stack-2: #1c1e22;
+  --primary: #c46bff; --on-primary: #14061c;
+  --code-bg: #0a0b0d; --code-ink: #e4e6ea; --code-btn: #2c3036;
+  --warn-bg: #3a1a22; --warn-line: #84384d;
+  --wafer-disc: #1c1f24; --wafer-edge: #b36ef0; --die-gap: #0b0c0e; --die-blank: #202328; --die-none: #1b1e22;
+  --grid: #262a30; --shadow: rgba(0,0,0,.55);
+  --s1: #d68cff; --s2: #ff6fd8; --s3: #9c8cff; --s4: #f4c2ff; --s5: #c9ccd2; --s6: #7d6bd6; --s7: #ff9fc4; --s8: #7fb2e6;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--floor);
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+  font-feature-settings: "tnum";
+  word-break: keep-all;
+  min-width: 320px;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+/* 테마 고르기 */
+.theme-pick { position: relative; }
+.theme-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 36px; padding: 4px 12px 4px 10px;
+  border: var(--bw) solid var(--rule); border-radius: var(--radius);
+  background: var(--panel); color: var(--ink-2); font-size: 13.5px; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.theme-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+.theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.theme-btn b { color: var(--ink); }
+.theme-pop {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  width: 340px; padding: 12px;
+  background: var(--panel); border: var(--bw) solid var(--rule); border-radius: calc(var(--radius) + 2px);
+  box-shadow: 0 12px 32px var(--shadow);
+}
+.theme-pop fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 4px; }
+.theme-pop legend { font-size: 13px; font-weight: 700; color: var(--ink-2); padding: 0 4px 8px; }
+.theme-opt { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr) 20px; gap: 12px; align-items: center; padding: 6px; border-radius: var(--radius); cursor: pointer; }
+.theme-opt:hover { background: var(--hover); }
+.theme-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.theme-opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 0; }
+.theme-opt:has(input:checked) { background: var(--hover); }
+.theme-opt .nm { display: block; font-size: 14px; font-weight: 700; color: var(--ink); }
+.theme-opt .ds { display: block; font-size: 12.5px; color: var(--ink-3); line-height: 1.4; }
+.theme-opt .ck { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 2.4; visibility: hidden; }
+.theme-opt:has(input:checked) .ck { visibility: visible; }
+/* 견본: data-theme 속성이 붙어 그 테마의 변수로 그려진다. 왼쪽은 첫 화면 바탕 위 웨이퍼, 오른쪽은 업무 지도의 명판·슬롯 */
+.sw {
+  position: relative; display: block; width: 76px; height: 48px; overflow: hidden;
+  background: var(--floor); border: 1px solid var(--rule); border-radius: var(--radius);
+}
+.sw .p { position: absolute; inset: 0 auto 0 0; width: 36px; background: var(--hero-bg); }
+.sw .w { position: absolute; left: 5px; top: 11px; width: 26px; height: 26px; border-radius: 50%; background: var(--wafer-disc);
+  box-shadow: inset 0 0 0 7px var(--wafer-disc), inset 0 0 0 26px var(--live-lamp); }
+.sw .q { position: absolute; left: 41px; top: 8px; width: 30px; height: 10px; background: var(--plate); }
+.sw .l { position: absolute; left: 41px; width: 30px; height: 7px; background: var(--panel); }
+.sw .l.g { top: 21px; box-shadow: inset 7px 0 0 var(--live-lamp); }
+.sw .l.y { top: 30px; box-shadow: inset 7px 0 0 var(--dev-lamp); }
+.sw .l.n { top: 39px; box-shadow: inset 7px 0 0 var(--none-line); }
+
+
+/* 연간 보기 머리: ‹ 2026년 › 합계 */
+.yr { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.yr-y { padding: 0 6px; font-weight: 800; color: var(--ink); }
+.yr-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--input-line); background: transparent; color: var(--ink); cursor: pointer; }
+.yr-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.yr-btn:disabled { opacity: .28; cursor: default; }
+.yr-btn[hidden] { display: none; }
+.yr-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.yr-sum { margin-left: 10px; font-weight: 750; color: var(--ink-2); }

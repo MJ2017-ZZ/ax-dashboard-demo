@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETCH AX 업무 지도</title>
+<link rel="icon" href="data:,">
+<script>
+  // 저장된 테마를 CSS보다 먼저 붙여 기본 테마가 잠깐 보이는 깜빡임을 없앤다. 저장소가 막혀 있으면 기본 테마로 둔다.
+  try { var t = localStorage.getItem('ax-theme'); if (/^(cleanroom|yellow|night|hmi|blueprint|plasma)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preload" href="C:/Program Files/Git/ax-dashboard-demo/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="C:/Program Files/Git/ax-dashboard-demo/common.css">
+<link rel="stylesheet" href="C:/Program Files/Git/ax-dashboard-demo/style.css">
+</head>
+<body>
+<div class="stage">
+  <header class="top">
+    <svg class="wafer" id="wafer" viewBox="0 0 140 140" role="img" aria-labelledby="wafer-desc"><desc id="wafer-desc">소분류별 자동화 상태</desc></svg>
+    <div class="readout">
+      <h1 class="title"><span id="group-name">분임조</span> <span class="title-sub">업무 지도</span> <span id="month-label" class="month"></span></h1>
+      <div class="board-figs">
+        <div class="effort" id="effort"></div>
+        <ul class="facts" id="facts"></ul>
+      </div>
+    </div>
+    <div class="top-acts">
+    <a class="theme-btn" href="C:/Program Files/Git/ax-dashboard-demo/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>전체 분임조</a>
+    <button type="button" class="theme-btn" id="overview-btn">전체 보고서</button>
+    <div class="theme-pick" id="theme-pick">
+      <button type="button" class="theme-btn" id="theme-btn" aria-expanded="false" aria-controls="theme-pop">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15c1.2 0 1.6-.9 1.2-1.8-.5-1 .2-2.2 1.4-2.2h1.6a3.3 3.3 0 0 0 3.3-3.3C17.5 5.6 14.1 2.5 10 2.5z"/><circle cx="6.3" cy="9" r="1"/><circle cx="9" cy="5.8" r="1"/><circle cx="12.8" cy="6.6" r="1"/></svg>
+        화면 색 <b id="theme-name"></b>
+      </button>
+      <div class="theme-pop" id="theme-pop" hidden>
+        <fieldset id="theme-list"><legend>화면 색 고르기</legend></fieldset>
+      </div>
+    </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="banner" class="banner" role="alert" hidden></div>
+    <p id="order-msg" class="sr" role="status" aria-live="polite"></p>
+    <section class="map-wrap" aria-label="업무 지도">
+      <div class="map-cols" aria-hidden="true"><span>대분류</span><span>중분류</span><span>소분류</span></div>
+      <div class="map" id="map">
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
+        <svg class="wires pulses" id="pulses" aria-hidden="true"></svg>
+        <div id="groups"></div>
+      </div>
+    </section>
+    <section class="report" id="report" aria-labelledby="report-title" hidden></section>
+  </main>
+</div>
+
+<aside class="rail">
+  <section class="feed" aria-labelledby="feed-title">
+    <div class="rail-head">
+      <h2 id="feed-title">최근 수신</h2>
+      <span id="poll-state" class="poll-state" role="status"></span>
+    </div>
+    <ol id="feed-list" class="feed-list"></ol>
+  </section>
+  <section class="cands" aria-labelledby="cand-title">
+    <div class="rail-head">
+      <h2 id="cand-title">자동화 후보</h2>
+      <span class="rail-sub">자동화 시 월 절감</span>
+    </div>
+    <ol id="cand-list" class="cand-list"></ol>
+  </section>
+  <section class="monthly" aria-labelledby="monthly-title">
+    <div class="rail-head">
+      <h2 id="monthly-title">월별 절감 시간</h2>
+      <div id="chart-yr"></div>
+    </div>
+    <div id="chart" class="chart"></div>
+    <ul class="legend" id="legend"></ul>
+  </section>
+</aside>
+
+<aside class="panel" id="panel" aria-labelledby="panel-title" hidden>
+  <div class="panel-bar">
+    <p class="panel-kind" id="panel-kind"></p>
+    <button type="button" class="icon-btn" id="panel-close" aria-label="상세 닫기">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+    </button>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+</aside>
+
+<script src="C:/Program Files/Git/ax-dashboard-demo/demo.js"></script>
+<script src="C:/Program Files/Git/ax-dashboard-demo/common.js"></script>
+<script src="C:/Program Files/Git/ax-dashboard-demo/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+/* AX 랜딩: 첫 화면은 웨이퍼 한 장이 주인공이다. 같은 칩(정사각 다이)이 분임조 목록의 머리표, 월별 막대, 맺음 띠에서 되풀이된다.
+   색·글꼴·화면 색 고르기는 common.css에 있다. 아주 넓은 화면에서는 내용 폭을 2600px로 묶는다. */
+body.landing { --edge: max(clamp(16px, 3vw, 64px), calc((100vw - 2600px) / 2)); --bar-h: 64px; background: var(--floor); }
+
+/* ---------- 머리줄: 첫 화면 바탕과 한 판 ---------- */
+.bar {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px;
+  min-height: var(--bar-h); padding: 10px var(--edge) 0;
+  background: var(--hero-bg); color: var(--hero-ink);
+}
+.mark { font-size: 17px; font-weight: 560; letter-spacing: -0.02em; color: var(--hero-sub); white-space: nowrap; }
+.mark b { color: var(--hero-ink); font-weight: 880; letter-spacing: -0.04em; margin-right: 6px; }
+/* 실시간 수신 한 줄: 램프 + 시각 + 분임조 + 업무 + 건수 */
+.ticker { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-width: 0; font-size: 15px; color: var(--hero-sub); }
+.ticker span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ticker time { margin-right: 6px; font-weight: 600; }
+.ticker b { color: var(--hero-ink); font-weight: 720; }
+.ticker .n { color: var(--hero-ink); font-weight: 820; margin-left: 4px; }
+.lamp { flex: none; display: inline-block; width: 11px; height: 11px; background: var(--live-lamp); }
+.lamp.off { background: var(--lamp-off); }
+
+/* ---------- 첫 화면 ---------- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "title wafer ." ". wafer ." "read wafer key";
+  column-gap: clamp(24px, 2.4vw, 64px);
+  padding: clamp(8px, 1.4vh, 24px) var(--edge) clamp(16px, 2.6vh, 40px);
+  min-height: calc(100svh - var(--bar-h));
+  background: var(--hero-bg); color: var(--hero-ink);
+}
+/* 제목은 왼쪽 칸 폭에 맞춰 커진다(두 줄: "12월" / "업무 공수 자동화율") */
+.hero-head { grid-area: title; align-self: start; container-type: inline-size; padding-top: clamp(16px, 3vh, 48px); }
+.hero-title { font-size: clamp(28px, 10.6cqi, 88px); line-height: 1.04; font-weight: 790; letter-spacing: -0.045em; white-space: nowrap; }
+.hero-title span:first-child { display: block; font-weight: 340; letter-spacing: -0.03em; color: var(--hero-sub); }
+.wafer-fig { grid-area: wafer; margin: 0; align-self: center; }
+/* 웨이퍼 지름 = 첫 화면 높이. 좁은 쪽(높이·폭) 중 하나에 맞춘다 */
+.big-wafer { display: block; width: min(calc(100svh - var(--bar-h) - clamp(24px, 4vh, 64px)), 58vw, 1500px); height: auto; overflow: visible; }
+.big-wafer .disc { fill: var(--wafer-disc); stroke: var(--wafer-edge); stroke-width: 2; }
+.big-wafer .die { fill: var(--die-idle); transition: fill .3s ease-out; }
+.big-wafer .die.live { fill: var(--die-lit, var(--live-lamp)); }
+.big-wafer .die.odd { fill: color-mix(in srgb, var(--die-idle) 82%, var(--wafer-disc)); }
+.big-wafer .die.live.odd { fill: color-mix(in srgb, var(--die-lit, var(--live-lamp)) 86%, var(--wafer-disc)); }
+.big-wafer .die.edge { fill: var(--die-edge); }
+.big-wafer .die.unexp { fill: color-mix(in srgb, var(--wafer-disc) 70%, var(--die-idle)); transition: none; }
+.big-wafer .street { stroke: var(--wafer-disc); stroke-linecap: butt; }
+/* 칩 위에 찍힌 숫자 점: 그 칩의 상태와 대비되는 색 */
+.big-wafer .mk { fill: var(--mark-idle); }
+.big-wafer .mk.on-live { fill: var(--mark-live); }
+.big-wafer .shot { fill: var(--shot); }
+.big-wafer .ping { fill: none; stroke: var(--die-lit, var(--live-lamp)); stroke-width: 3; }
+.big-wafer .w-label { fill: var(--hero-ink); font-size: 17px; font-weight: 720; letter-spacing: -0.02em; }
+
+/* 읽는 값: 왼쪽 아래. 숫자는 크게, 이름은 작게 */
+.readout { grid-area: read; align-self: end; display: grid; grid-template-columns: repeat(2, max-content); gap: 22px clamp(24px, 2.4vw, 56px); }
+.readout div { display: flex; flex-direction: column-reverse; }
+.readout dt { font-size: 15px; color: var(--hero-sub); }
+.readout dd { font-size: clamp(26px, 2vw, 46px); line-height: 1.05; font-weight: 820; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.readout dd small { font-size: .5em; font-weight: 600; letter-spacing: -0.01em; margin-left: 4px; color: var(--hero-sub); }
+.readout .wide { grid-column: 1 / -1; }
+.readout .wide dd { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: var(--hero-sub); max-width: 32ch; }
+.wafer-key { grid-area: key; align-self: end; justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 15px; color: var(--hero-sub); }
+.wafer-key span { display: inline-flex; align-items: center; gap: 10px; }
+.wafer-key .k { width: 14px; height: 14px; }
+.wafer-key .k.live { background: var(--die-lit, var(--live-lamp)); }
+.wafer-key .k.idle { background: var(--die-idle); }
+#wafer-count { color: var(--hero-ink); font-weight: 650; }
+
+.l-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 24px var(--edge) 0; padding: 14px 18px; background: var(--warn-bg); color: var(--ink); font-size: 16px; }
+.l-btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius); background: var(--primary); color: var(--on-primary); font-weight: 700; cursor: pointer; }
+
+/* ---------- 분임조 목록: 두 단, 줄마다 그 분임조의 작은 웨이퍼가 머리표 ---------- */
+.groups, .trend { padding: clamp(72px, 12vh, 160px) var(--edge) 0; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; margin-bottom: 32px; }
+.sec-head h2 { font-size: clamp(32px, 3.2vw, 64px); line-height: 1; font-weight: 820; letter-spacing: -0.045em; }
+.sec-count { font-size: 17px; color: var(--ink-2); }
+.finder { display: flex; align-items: center; gap: 12px; margin-left: auto; font-size: 16px; color: var(--ink-2); }
+.finder input { width: min(320px, 60vw); min-height: 44px; padding: 0 14px; border: var(--bw) solid var(--input-line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font-size: 16px; }
+.g-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: 4px clamp(32px, 4vw, 80px); }
+.g-row {
+  display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; grid-template-areas: "chip name pct" "chip desc desc";
+  max-width: 760px;
+  column-gap: 20px; row-gap: 2px; align-items: center;
+  min-height: 88px; padding: 12px 14px; margin: 0 -14px;
+  color: var(--ink); text-decoration: none; border-radius: var(--radius);
+}
+.g-row:hover { background: var(--hover); }
+.g-row:focus-visible { outline-offset: 0; }
+.g-chip { grid-area: chip; width: 60px; height: 60px; overflow: visible; }
+.g-chip .disc { fill: var(--wafer-disc); }
+.g-chip rect { fill: var(--die-idle); }
+.g-chip rect.live { fill: var(--die-lit, var(--live-lamp)); }
+.g-name { grid-area: name; min-width: 0; font-size: 20px; font-weight: 760; letter-spacing: -0.03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-pct { grid-area: pct; font-size: 26px; line-height: 1; font-weight: 840; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.g-desc { grid-area: desc; font-size: 15px; color: var(--ink-2); }
+.g-desc b { color: var(--ink); font-weight: 680; }
+.g-row.is-empty .g-pct { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--ink-3); }
+.g-none { padding: 22px 0; font-size: 16px; color: var(--ink-2); }
+.g-none code { font-family: var(--mono); font-size: 15px; background: var(--panel-2); padding: 1px 6px; color: var(--ink); }
+
+/* ---------- 월별: 칩을 쌓은 막대 ---------- */
+.trend-chart { min-height: 320px; }
+.trend-chart svg { display: block; max-width: 100%; height: auto; }
+.trend-chart .t-die { fill: var(--s2); }
+.trend-chart .t-val { fill: var(--ink); font-size: 18px; font-weight: 820; letter-spacing: -0.02em; }
+.trend-chart .t-mo { fill: var(--ink-2); font-size: 16px; font-weight: 620; }
+.trend-chart .t-mo.now { fill: var(--ink); font-weight: 820; }
+.trend-chart .t-mo.fut { fill: var(--ink-3); }
+.trend-chart .t-off { fill: var(--none-line, var(--ink-3)); opacity: .35; }
+.trend-chart .t-fut { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.trend-chart .t-hit { fill: transparent; }
+.trend-yr .yr { font-size: 17px; }
+.trend-legend { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 16px; font-size: 15px; color: var(--ink-2); }
+.trend-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.trend-legend i { width: 14px; height: 14px; }
+.empty-line { font-size: 16px; color: var(--ink-2); padding: 20px 0; }
+
+/* ---------- 맺음: "AX"를 칩으로 찍은 띠 ---------- */
+.foot { margin-top: clamp(96px, 14vh, 200px); padding: clamp(28px, 4vh, 56px) var(--edge) 32px; background: var(--hero-bg); color: var(--hero-ink); }
+.foot-mark { display: block; width: 100%; height: auto; }
+.foot-mark rect { fill: color-mix(in srgb, var(--die-idle) 55%, var(--hero-bg)); }
+.foot-mark rect.on { fill: var(--die-lit, var(--live-lamp)); }
+.foot-note { margin-top: 20px; font-size: 15px; color: var(--hero-sub); }
+
+/* 첫 화면 바탕 위 조작 요소의 포커스가 바탕에 묻히지 않게 */
+.bar :focus-visible, .hero :focus-visible, .foot :focus-visible { outline-color: var(--hero-ink); }
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto;
+    grid-template-areas: "title title" "wafer wafer" "read key"; row-gap: 24px; min-height: 0;
+  }
+  .wafer-fig { justify-self: center; }
+  .big-wafer { width: min(100%, 720px, 78svh); }
+  .hero-title { max-width: none; }
+}
+@media (max-width: 640px) {
+  body.landing { --bar-h: 56px; }
+  .bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "mark theme" "tick tick"; row-gap: 6px; padding-bottom: 6px; }
+  .mark { grid-area: mark; }
+  .theme-pick { grid-area: theme; }
+  .ticker { grid-area: tick; justify-content: flex-start; font-size: 14px; }
+  .theme-btn b { display: none; }
+  .theme-pop { width: min(340px, calc(100vw - 32px)); }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "wafer" "read" "key"; }
+  .hero-title { font-size: 30px; }
+  .wafer-key { justify-self: start; align-items: flex-start; }
+  .big-wafer .w-label { font-size: 24px; }
+  .g-row { grid-template-columns: 48px minmax(0, 1fr) auto; column-gap: 14px; margin: 0 -8px; padding: 12px 8px; }
+  .g-chip { width: 48px; height: 48px; }
+  .g-name { font-size: 18px; }
+  .g-pct { font-size: 22px; }
+  .finder { margin-left: 0; width: 100%; flex-wrap: wrap; }
+  .finder input { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .big-wafer .die { transition: none; }
+}

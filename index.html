@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETCH AX 자동화 현황</title>
+<link rel="icon" href="data:,">
+<script>
+  // 저장된 테마를 CSS보다 먼저 붙여 기본 테마가 잠깐 보이는 깜빡임을 없앤다(board.html과 같은 저장 값)
+  try { var t = localStorage.getItem('ax-theme'); if (/^(cleanroom|yellow|night|hmi|blueprint|plasma)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preload" href="C:/Program Files/Git/ax-dashboard-demo/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="C:/Program Files/Git/ax-dashboard-demo/common.css">
+<link rel="stylesheet" href="C:/Program Files/Git/ax-dashboard-demo/landing.css">
+</head>
+<body class="landing">
+<header class="bar">
+  <p class="mark"><b id="app-name">ETCH AX</b> 자동화 현황</p>
+  <p class="ticker" id="ticker" aria-live="polite"><i class="lamp" aria-hidden="true"></i><span id="ticker-text">수신 대기</span></p>
+  <div class="theme-pick" id="theme-pick">
+    <button type="button" class="theme-btn" id="theme-btn" aria-expanded="false" aria-controls="theme-pop">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15c1.2 0 1.6-.9 1.2-1.8-.5-1 .2-2.2 1.4-2.2h1.6a3.3 3.3 0 0 0 3.3-3.3C17.5 5.6 14.1 2.5 10 2.5z"/><circle cx="6.3" cy="9" r="1"/><circle cx="9" cy="5.8" r="1"/><circle cx="12.8" cy="6.6" r="1"/></svg>
+      화면 색 <b id="theme-name"></b>
+    </button>
+    <div class="theme-pop" id="theme-pop" hidden>
+      <fieldset id="theme-list"><legend>화면 색 고르기</legend></fieldset>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 첫 화면: 웨이퍼 한 장. 칩 = 업무 공수의 몫, 불 켜진 칩 = 자동화한 몫(수율 = 자동화율). 숫자는 칩 위에 찍힌다 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-head"><h1 class="hero-title" id="hero-title"><span id="hero-when">이번 달</span> 업무 공수 자동화율<span class="sr" id="hero-pct-sr"></span></h1></div>
+    <figure class="wafer-fig">
+      <svg class="big-wafer" id="wafer" viewBox="0 0 600 600" role="img" aria-labelledby="wafer-desc"><desc id="wafer-desc">분임조별 업무 공수를 칩으로 나눠, 자동화한 몫에 불을 켠 웨이퍼</desc></svg>
+    </figure>
+    <dl class="readout" id="readout"></dl>
+    <div class="wafer-key" id="wafer-key">
+      <span><i class="k live" aria-hidden="true"></i>자동화 공수</span>
+      <span><i class="k idle" aria-hidden="true"></i>수작업 공수</span>
+      <span id="wafer-count"></span>
+    </div>
+  </section>
+
+  <div id="banner" class="l-banner" role="alert" hidden></div>
+
+  <section class="groups" aria-labelledby="groups-title">
+    <div class="sec-head">
+      <h2 id="groups-title">분임조</h2>
+      <p class="sec-count" id="groups-count"></p>
+      <div class="finder" id="finder" hidden>
+        <label for="find">분임조 찾기</label>
+        <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="이름이나 코드">
+        <span id="find-count" role="status"></span>
+      </div>
+    </div>
+    <ol class="g-list" id="g-list"></ol>
+  </section>
+
+  <section class="trend" aria-labelledby="trend-title">
+    <div class="sec-head">
+      <h2 id="trend-title">월별 절감 시간</h2>
+      <div class="trend-yr" id="trend-yr"></div>
+    </div>
+    <div class="trend-chart" id="trend"></div>
+    <ul class="trend-legend" id="trend-legend"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <svg class="foot-mark" id="foot-mark" role="img" aria-label="ETCH AX"></svg>
+  <p class="foot-note" id="foot-note"></p>
+</footer>
+
+<script src="C:/Program Files/Git/ax-dashboard-demo/demo.js"></script>
+<script src="C:/Program Files/Git/ax-dashboard-demo/common.js"></script>
+<script src="C:/Program Files/Git/ax-dashboard-demo/landing.js"></script>
+</body>
+</html>
