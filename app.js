@@ -1,7 +1,7 @@
 'use strict';
 // AX 업무 지도. 외부 주소를 부르지 않는다. 서버 문자열은 textContent로만 넣는다.
 
-const POLL_MS = 4000;
+const POLL_MS = 2000;
 const TREE_REFRESH_MS = 60000;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const wideMQ = matchMedia('(min-width: 2560px)'); // 이 폭부터 보고서가 지도와 레일 사이 빈자리에 붙어 있다(style.css와 같은 값)

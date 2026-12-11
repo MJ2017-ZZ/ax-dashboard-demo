@@ -3,7 +3,7 @@
 // 자동화율 숫자는 따로 쓰지 않고 웨이퍼 칩 위에 점 글자로 찍는다. 들어올 때 노광기가 샷 단위로 지그재그로 지나가며 칩을 깨운다.
 // 공용 도구(h, s, api, fmtMin, pctText, effortOf, 테마 고르기)는 common.js에 있다.
 
-const L_POLL_MS = 4000;
+const L_POLL_MS = 2000;
 const SHOTS_MS = 1500;          // 노광 샷이 웨이퍼 전체를 도는 시간. 마지막 섬광까지 합쳐 2초 안쪽
 const SHOT_FLASH_MS = 260;
 const SHOT_SPAN = 3;            // 샷 하나 = 칩 3×3
