@@ -109,10 +109,10 @@ p{font-size:14px;color:#ffb982;min-height:1.6em;margin:12px 0 0}
   const pass=new TextEncoder().encode(input.value);input.value='';
   let unpacking=false;
   try{
-   const response=await fetch('/ax-dashboard-demo/ax-828b73f593889247a9.bin',{mode:'same-origin',credentials:'omit',redirect:'error'});
+   const response=await fetch('/ax-dashboard-demo/ax-a49c1d2556f567ca74.bin',{mode:'same-origin',credentials:'omit',redirect:'error'});
    if(!response.ok)throw Error();
    const data=new Uint8Array(await response.arrayBuffer());
-   if(data.length!==3869112)throw Error();
+   if(data.length!==3869137)throw Error();
    const keyBase=await crypto.subtle.importKey('raw',pass,'PBKDF2',false,['deriveKey']);
    pass.fill(0);
    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:data.subarray(0,16),iterations:1000000,hash:'SHA-256'},keyBase,{name:'AES-GCM',length:256},false,['decrypt']);
